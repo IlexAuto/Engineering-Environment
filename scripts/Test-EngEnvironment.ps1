@@ -16,6 +16,8 @@ foreach ($repo in $Repos) {
   $st = git -C $repo status --porcelain 2>&1; Check "Git trusts repo (safe.directory): $repo" (-not ($st -match 'dubious ownership')) "$(if ($st -match 'dubious') {'run Set-EngUserConfig.ps1'})"
   $tmp = Join-Path $repo ".eng-write-test-$PID"; try { Set-Content $tmp 'x' -ErrorAction Stop; Remove-Item $tmp; $w=$true } catch { $w=$false }; Check "Repo writable: $repo" $w ''
 }
+$gn = git config --global user.name 2>$null; $ge = git config --global user.email 2>$null; Check 'Git identity (global user.name + user.email)' ([bool]$gn -and [bool]$ge) "$(if (-not ($gn -and $ge)) {'SETUP-PROCEDURE B.4'})"
 $cred = git config credential.helper 2>$null; Check 'Git credential helper configured' ([bool]$cred) "$cred" -Warn
+if ($env:Path -notmatch 'Microsoft VS Code\\bin' -and [Environment]::GetEnvironmentVariable('Path','User') -match 'Microsoft VS Code\\bin') { 'NOTE: VS Code bin is in the user PATH but not in this process - restart VS Code / the terminal.' }
 $r | Format-Table -AutoSize | Out-String -Width 200
 "FAIL count: $(@($r | Where-Object Result -eq 'FAIL').Count)"
