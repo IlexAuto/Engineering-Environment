@@ -26,3 +26,16 @@
 | Shop session | still signed in (disconnected) with **XG5000 and C-more (EA1-PGM) running**, contrary to the transition rule; the owner must close them before CP5 |
 | Shop-created C-more export files (`C:\Projects\CTN-native\cmore\*.CSV`, upper-case extension) | not readable from Engineering (explicit file ACL); the evidence copies in the repository are unaffected |
 | Validator gap | Test-EngEnvironment.ps1 did not check the Git identity or flag a stale process PATH → both added |
+
+## Setup §B completion — 2026-12-05 (later)
+
+| Check | Result |
+|---|---|
+| Python (owner, python.org, per user) | PASS — 3.12.10 at `%LOCALAPPDATA%\Programs\Python\Python312`; user PATH lists it (and Scripts, Launcher) **before** `WindowsApps`, so the Store alias is shadowed; `py -0p` = 3.12 only. Note: manifest lists 3.14.x; 3.12.10 accepted (stdlib-only project). |
+| Git identity | PASS — set by Claude after owner confirmation (global, Engineering account), same identity as all earlier Cartoner commits |
+| Offline regression (Cartoner, `python -I -m unittest discover -s tests/offline -t .`) | **300 tests OK** (245 s) — equal to the CTN-DEV-5D recorded result |
+| Test-EngEnvironment.ps1 with registry PATH | **FAIL count 0** (1 WARN: optional ms-python.python). The running VS Code process still has the old PATH → restart VS Code. |
+| Vendor apps in the Shop session | closed (no XG5000 / EA1-PGM / SimCore processes in any session) |
+| QUAL-XG5000 project | unlocked; SHA-256 `.xgwx` a3426f4b9dad77c06e691b86b5c523ace050dd2848df9b116685c2baf4044cb3, `.state` b1f45224c697188e0f2bcc909c3ecb41c13859d52c4587407f3934835acbf81a (owner Engineering) |
+| GitHub sign-in (§B.6) | pending — owner runs `git fetch` (Git Credential Manager browser sign-in) |
+| Sessions | Shop still **signed in** (active on console) while Engineering is disconnected — sign Shop out before CP5 |
