@@ -15,6 +15,7 @@ in this package; every script prints what it does; administrator actions are lis
 | scripts/Get-EngInventory.ps1 | **read-only** inventory: account, groups, tools, versions, repos |
 | scripts/Test-EngEnvironment.ps1 | **read-only** validation (PASS/FAIL per check) |
 | scripts/Set-EngUserConfig.ps1 | standard-user configuration: VS Code extensions from the manifest, Git safe.directory for listed repos (asks before each change) |
+| scripts/Set-EngVendorUserSettings.ps1 | standard-user fix of per-user vendor settings (XG5000 language folder) |
 | manifests/vscode-extensions.txt | required / optional VS Code extensions |
 | manifests/python-requirements.txt | Python packages (stdlib-only projects need none) |
 | manifests/engineering-software.csv | vendor software, scope, official source |

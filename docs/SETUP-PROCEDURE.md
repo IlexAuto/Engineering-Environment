@@ -1,6 +1,10 @@
 # Engineering account setup (standard user)
 
 ## A. XG5000 qualification (before installing anything)
+0. **Known first-start fix (ENG-ENV-1):** XG5000 shows "'C:\XG5000' is not a valid path" in any account other than the
+   installing one (its MSI writes the per-user value `HKCU\Software\LGIS\PADT\LANGUAGE\Directory = l.eng` only for the
+   installer). Run once in the new account:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projects\Engineering-Workstation\scripts\Set-EngVendorUserSettings.ps1`
 1. Start → XG5000. **Expected: no UAC prompt.** (If a UAC/credential prompt appears: press *No/Cancel*, stop, report.)
 2. Project → New Project: name `QUAL-XG5000`, location `C:\Projects\CTN-native\xg5000\`, series XGB (IEC), CPU XEM-DP32HP → OK.
 3. File → Save; close XG5000; start again; open `QUAL-XG5000` → it must open.
