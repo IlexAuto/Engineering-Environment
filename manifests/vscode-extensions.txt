@@ -1,0 +1,6 @@
+# required
+anthropic.claude-code
+ms-python.python
+# installed with ms-python.python: ms-python.vscode-pylance, ms-python.debugpy
+# optional (owner preference, not required by any project)
+# ms-vscode-remote.remote-ssh

@@ -1,0 +1,8 @@
+Name,Version (reference PC 2026-12-05),Scope,Install by,Official source
+XG5000 (incl. XG-PM),4.82.1,machine-wide (C:\XG5000),administrator (owner),LS Electric software download
+XGSIM_XG5000,1.00.0000,machine-wide,administrator (owner),installed with XG5000
+C-more Micro Programming Software,4.51.0.0,machine-wide,administrator (owner),AutomationDirect
+Git for Windows,2.55.0,machine-wide,administrator (owner),git-scm.com
+VS Code,1.149.0,per-user,Engineering user,code.visualstudio.com (user installer)
+Python,3.14.x,per-user,Engineering user,python.org or Microsoft Store
+Claude Code (VS Code extension),2.1.x,per-user,Engineering user,VS Code Marketplace (anthropic.claude-code)

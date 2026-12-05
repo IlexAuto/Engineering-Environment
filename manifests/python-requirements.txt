@@ -1,0 +1,3 @@
+# Cartoner Motion Control: tests and tools use the Python standard library only (python -I).
+# Optional, for reading manufacturer PDFs locally:
+# pypdf
