@@ -38,6 +38,12 @@ other XG5000 versions and re-qualify on a disposable project first.
   | Global Variable | Kind, Variable, Type, Address, Initial, Retain, Used, EIP, OPC UA, HMI, *(hidden)*, Comment — 12 |
   | Program local variables | Kind, Variable, Type, Address, Initial, Retain, 4 flags, Comment — 11 |
   | Function local variables | Kind, Variable, Type, Used, Comment — 5 (row 1 = `VAR_RETURN`) |
+  | Function-block local variables (ST) | Kind, Variable, Type, Trigger, Address *(auto-filled)*, Initial, Retain, Used, Comment — 9 (fresh grid empty) |
+
+- A long paste (60+ rows) is still being processed when Ctrl+V returns: wait about 60 ms per row and
+  retry the read-back before declaring a mismatch.
+- Make entry scripts **resumable**: if the target grid/editor already holds exactly the expected content,
+  skip the paste instead of failing, so an interrupted run can be repeated safely.
 
 - Flags are `1`/`0` (Retain = `1`; `Yes` is ignored silently).
 - **Overwrite vs insert:** the status bar shows *Insert*/*Overwrite*; the Insert key toggles it. To repair one
@@ -56,6 +62,23 @@ other XG5000 versions and re-qualify on a disposable project first.
 - Functions: with *Use EN/ENO* unticked, XG5000 requires the first input to be BOOL (V0006). Keep EN/ENO
   ticked; ST calls without EN (positional or formal) compile.
 - Globals used in a POU must be declared `VAR_EXTERNAL` in that POU's local table.
+- **Function blocks cannot hold arrays of a user STRUCT** (any variable kind, including `VAR_EXTERNAL`
+  to a global of that type): the type cell stays empty, the FB *Select Array* dialog offers elementary
+  types only, and *Edit › Add EXTERNAL Variable* reports "not registered as a global variable". A plain
+  STRUCT and arrays of elementary types are fine; **PROGRAM** local grids accept arrays of STRUCT.
+  Check designs for this before entry (it is a layout decision, not an entry trick).
+- **External constants in FBs need their value:** a `VAR_EXTERNAL_CONSTANT` row with an empty Initial
+  Value is not resolved in the body (E0153 "variable name is incorrectly set"). *Add EXTERNAL Variable*
+  fills the global's value into Initial Value; when pasting, copy the value from the global list.
+- **CASE labels must be integer literals or subranges** (XGI help "CASE Statement"); a named constant
+  gives E0093. Write `3: (* NAME *)`. The selector must be INT.
+- **FB calls must assign every input** (XGI help "Function and Function Block": only outputs may be
+  omitted); otherwise E0163. Pass an unchanged input as `In := inst.In`. Calling one instance twice in a
+  body gives warning W0318 only.
+- FB `VAR_INPUT` initial values are accepted in the grid (despite the help text) and read back.
+- The offline help is installed with XG5000 (`l.eng\XG5000(IEC)Help_eng.pdf`; the XGI instruction help
+  `.chm` holds the ST language reference). `pdftotext` (Git for Windows) and `hh.exe -decompile` read
+  them without installing anything.
 
 ## 5. Project tree navigation
 
@@ -64,6 +87,13 @@ other XG5000 versions and re-qualify on a disposable project first.
 - Collapse branches above the target to make counts deterministic; new POUs are appended (creation order,
   collapsed) under *User Function/Function Block*; the k-th is Down×(k+1) below the folder.
 - **End** is not reliable (it skipped a collapsed last node).
+- Expanded POUs shift every count below them. Before counting, collapse the target with numpad
+  **Subtract** (idempotent; selection stays) and expand it with numpad **Add**; avoid **Right** (on an
+  already expanded node it moves into the child). Collapse each POU again after editing it.
+- Add Item › Function/Function Block is greyed unless the tree selection is inside the PLC: select the
+  *User Function/Function Block* folder first. In the FB dialog the Language list is LD, SFC, ST, IL — a
+  different position from the function list (LD, ST, IL); a wrong pick creates an SFC block.
+- Delete a POU: select it (collapsed), **Del**, confirm the dialog that names it — read the name first.
 - The tree search box: clear it with Ctrl+A, Del and **click the search icon**. Do **not** press Enter — if focus
   returns to the tree, Enter opens *Project properties* on the selected root and the next typed text renames
   the project.
