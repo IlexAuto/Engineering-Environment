@@ -37,5 +37,6 @@
 | Test-EngEnvironment.ps1 with registry PATH | **FAIL count 0** (1 WARN: optional ms-python.python). The running VS Code process still has the old PATH → restart VS Code. |
 | Vendor apps in the Shop session | closed (no XG5000 / EA1-PGM / SimCore processes in any session) |
 | QUAL-XG5000 project | unlocked; SHA-256 `.xgwx` a3426f4b9dad77c06e691b86b5c523ace050dd2848df9b116685c2baf4044cb3, `.state` b1f45224c697188e0f2bcc909c3ecb41c13859d52c4587407f3934835acbf81a (owner Engineering) |
-| GitHub sign-in (§B.6) | pending — owner runs `git fetch` (Git Credential Manager browser sign-in) |
+| GitHub sign-in (§B.6) | PASS — owner authorized Git Credential Manager; `git ls-remote` and push of Cartoner OK |
+| Publication of this package | secrets scan clean; private GitHub repo not yet created (no `gh` CLI on this PC) — local bundle `C:\Projects\CTN-backup\Engineering-Workstation-ENG-ENV-1.bundle` |
 | Sessions | Shop still **signed in** (active on console) while Engineering is disconnected — sign Shop out before CP5 |
