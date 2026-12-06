@@ -16,7 +16,7 @@
 |---|---|
 | Test-EngEnvironment.ps1 (process PATH as inherited) | 3 FAIL: VS Code, Python, safe.directory |
 | VS Code 1.149.0 user install + Claude Code extension | PASS — the FAIL was a stale PATH in the running VS Code process (user PATH contains `...\Microsoft VS Code\bin`); re-run with registry PATH = PASS. Restart VS Code to clear. |
-| Git safe.directory | set by Claude (`git config --global --add safe.directory`) for Cartoner-Motion-Control and Engineering-Workstation (both owned by `Shop`) → PASS |
+| Git safe.directory | set by Claude (`git config --global --add safe.directory`) for Cartoner-Motion-Control and Engineering-Workstation (now Engineering-Environment; both owned by `Shop`) → PASS |
 | Python | **FAIL** — `python` resolves only to the Microsoft Store alias. The "machine" Python 3.12.10 entries in the inventory have no interpreter reachable from this account (not in Program Files, not on the machine PATH). Owner installs Python 3 per user (§B.2). |
 | ms-python.python extension | WARN (optional; owner installs) |
 | Git identity | not set (validator check added: FAIL until §B.4 is done) |
@@ -38,5 +38,15 @@
 | Vendor apps in the Shop session | closed (no XG5000 / EA1-PGM / SimCore processes in any session) |
 | QUAL-XG5000 project | unlocked; SHA-256 `.xgwx` a3426f4b9dad77c06e691b86b5c523ace050dd2848df9b116685c2baf4044cb3, `.state` b1f45224c697188e0f2bcc909c3ecb41c13859d52c4587407f3934835acbf81a (owner Engineering) |
 | GitHub sign-in (§B.6) | PASS — owner authorized Git Credential Manager; `git ls-remote` and push of Cartoner OK |
-| Publication of this package | secrets scan clean; private GitHub repo not yet created (no `gh` CLI on this PC) — local bundle `C:\Projects\CTN-backup\Engineering-Workstation-ENG-ENV-1.bundle` |
+| Publication of this package | secrets scan clean; private GitHub repo not yet created (no `gh` CLI on this PC) — local bundle `C:\Projects\CTN-backup\Engineering-Workstation-ENG-ENV-1.bundle` (historical file name, kept) |
 | Sessions | Shop still **signed in** (active on console) while Engineering is disconnected — sign Shop out before CP5 |
+
+## Package rename — 2026-12-06 (owner decision)
+
+| Check | Result |
+|---|---|
+| Folder `C:\Projects\Engineering-Workstation` → `C:\Projects\Engineering-Environment` | renamed in place (Rename-Item, Engineering account) |
+| Git history | preserved — 6 commits, HEAD before rename 89cc0c6, `git fsck` clean |
+| Git safe.directory | old path removed, new path added (global, Engineering) |
+| Scripts / docs / manifests | paths and package name updated; generic "workstation" → "PC"; validator and Set-EngUserConfig default repo list include this package |
+| Historical bundle `Engineering-Workstation-ENG-ENV-1.bundle` | file name kept (hash recorded); new bundles use the new name |

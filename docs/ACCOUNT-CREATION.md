@@ -9,7 +9,7 @@ No password is ever given to the assistant or written into any file.
 5. Sign out of the current account (or Start → user icon → *Switch user*) and sign in as **Engineering** once
    (first sign-in prepares the profile).
 6. In Engineering open PowerShell and run (read-only):
-   `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projects\Engineering-Workstation\scripts\Test-EngEnvironment.ps1`
+   `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projects\Engineering-Environment\scripts\Test-EngEnvironment.ps1`
    → the first line must be **PASS — Account is NOT a member of Administrators**.
 
 Reversal: Settings → Accounts → Other users → Engineering → Remove.

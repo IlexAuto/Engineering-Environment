@@ -1,4 +1,4 @@
-<# READ-ONLY inventory of an engineering workstation (ENG-ENV-1). Changes nothing. #>
+<# READ-ONLY inventory of an engineering PC (ENG-ENV-1). Changes nothing. #>
 $ErrorActionPreference = 'SilentlyContinue'
 $o = [ordered]@{}
 $o.Computer = $env:COMPUTERNAME; $o.User = "$env:USERDOMAIN\$env:USERNAME"

@@ -1,2 +1,3 @@
 Path,Remote,Notes
 C:\Projects\Cartoner-Motion-Control,https://github.com/IlexAuto/Cartoner-Motion-Control.git,private; native projects in C:\Projects\CTN-native (not in Git)
+C:\Projects\Engineering-Environment,https://github.com/IlexAuto/Engineering-Environment.git,private; this setup package (renamed from Engineering-Workstation 2026-12-06)

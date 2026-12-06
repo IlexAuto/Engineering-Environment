@@ -1,5 +1,5 @@
 <# READ-ONLY validation of an engineering account (ENG-ENV-1). Prints PASS/FAIL/WARN; changes nothing. #>
-param([string[]]$Repos = @('C:\Projects\Cartoner-Motion-Control'))
+param([string[]]$Repos = @('C:\Projects\Cartoner-Motion-Control','C:\Projects\Engineering-Environment'))
 $r = @()
 function Check($name, $ok, $detail, [switch]$Warn) { $script:r += [pscustomobject]@{ Result = $(if ($ok) {'PASS'} elseif ($Warn) {'WARN'} else {'FAIL'}); Check = $name; Detail = $detail } }
 $admin = [bool]((& "$env:SystemRoot\System32\whoami.exe" /groups) -match 'S-1-5-32-544')   # full path: PATH-independent; includes deny-only (UAC-filtered) membership

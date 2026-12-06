@@ -1,4 +1,4 @@
-# Replication on another workstation (e.g. shop PC)
+# Replication on another PC (e.g. shop PC)
 
 Windows accounts are not transferable: the target PC gets its **own** `Engineering` standard account and its own
 sign-ins (Claude, GitHub).

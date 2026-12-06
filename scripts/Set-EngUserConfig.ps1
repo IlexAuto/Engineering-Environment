@@ -1,6 +1,6 @@
 <# STANDARD-USER configuration (ENG-ENV-1). Run inside the Engineering account. Asks before every change.
    Does NOT install vendor software, change permissions, or touch credentials. #>
-param([string[]]$Repos = @('C:\Projects\Cartoner-Motion-Control'), [switch]$Yes)
+param([string[]]$Repos = @('C:\Projects\Cartoner-Motion-Control','C:\Projects\Engineering-Environment'), [switch]$Yes)
 $here = Split-Path -Parent $PSScriptRoot
 function Ask($q) { if ($Yes) { return $true }; (Read-Host "$q [y/N]") -match '^[yY]' }
 foreach ($repo in $Repos) {
