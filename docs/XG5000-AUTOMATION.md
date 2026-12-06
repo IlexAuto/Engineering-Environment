@@ -44,6 +44,15 @@ other XG5000 versions and re-qualify on a disposable project first.
   retry the read-back before declaring a mismatch.
 - Make entry scripts **resumable**: if the target grid/editor already holds exactly the expected content,
   skip the paste instead of failing, so an interrupted run can be repeated safely.
+- **Where you paste decides what happens.** Pasting while a row-number cell is selected **replaces that row and the
+  rows below it** (a "duplicate variable" dialog appears only for equal names). To append, select the number cell of
+  the first **empty** row (scroll with Down in a non-editing column first). Pasting a full row while a cell in the
+  Variable column is selected gives "larger than the number of whole column". The grid re-sorts by itself, so always
+  verify by a complete read-back, never by row position.
+- Variable Kind can be changed in place: click the cell, open its combo (VAR, VAR_CONSTANT, VAR_EXTERNAL,
+  VAR_EXTERNAL_CONSTANT in a program grid) and pick the entry.
+- Typing into a Type cell: the editable combo does not select its old text on Ctrl+A; a bad type gives the message
+  "Incorrect format of a type." and the old value stays. Prefer a one-row paste.
 
 - Flags are `1`/`0` (Retain = `1`; `Yes` is ignored silently).
 - **Overwrite vs insert:** the status bar shows *Insert*/*Overwrite*; the Insert key toggles it. To repair one
@@ -67,6 +76,20 @@ other XG5000 versions and re-qualify on a disposable project first.
   types only, and *Edit › Add EXTERNAL Variable* reports "not registered as a global variable". A plain
   STRUCT and arrays of elementary types are fine; **PROGRAM** local grids accept arrays of STRUCT.
   Check designs for this before entry (it is a layout decision, not an entry trick).
+- **No arrays of FB instances**, for any FB type (user FB, standard `TON`, vendor FB): `ARRAY[0..1] OF TON` gives
+  "Incorrect format of a type." while `ARRAY[0..1] OF INT` in the same cell is accepted. Use named instances
+  (one call each) or one instance with an index input and per-index state in elementary arrays.
+- What *is* accepted: passing an element of a program-level `ARRAY OF <STRUCT>` to an FB `VAR_IN_OUT` or STRUCT
+  `VAR_INPUT` (`fb(Cfg := gCfg[i], Src := gSrc[k])`), and programs declaring such arrays as `VAR` or `VAR_EXTERNAL`.
+- **`VAR_IN_OUT` is copy-in/copy-out** (XEM, 4.82.1). Test: global `g.Speed := 100`, call `fb(X := g)` whose body does
+  `X.Speed := X.Speed + 7; seen := g.Speed;` → `seen = 100` during the call, `g.Speed = 107` after it. The instance holds
+  a full copy (FB grid *Address* column: the VAR_IN_OUT occupies the whole STRUCT size). Consequences:
+  - instance memory grows by the full size of every VAR_IN_OUT actual, so a whole array passed by VAR_IN_OUT costs its full size;
+  - each call copies the data twice;
+  - the copy-back overwrites the whole actual, so data written by another task during the call is lost.
+  Pass read-only data as `VAR_INPUT`, and keep one writer task per VAR_IN_OUT actual.
+- The FB local grid's *Address* column shows the **instance offsets** (`8.0`, `28.0`, …): the first variable starts
+  at 8, an 8-byte instance header. Useful for checking a size model.
 - **External constants in FBs need their value:** a `VAR_EXTERNAL_CONSTANT` row with an empty Initial
   Value is not resolved in the body (E0153 "variable name is incorrectly set"). *Add EXTERNAL Variable*
   fills the global's value into Initial Value; when pasting, copy the value from the global list.
@@ -125,6 +148,16 @@ other XG5000 versions and re-qualify on a disposable project first.
   RS-232C, and the Connection Settings list offers no "Simulator" entry.
 - The write summary gives memory use against the CPU limits (execution code, upload program, auto-allocated
   variables). Record it for every build, because the upload area can fill up long before execution code does.
+- **Measuring memory by difference:** make a *Save As* measurement copy, change one thing, Check, Write to XG-SIM,
+  read the three summary lines; the difference to the previous write is the cost of that change. Observed on XEM:
+  - every entered POU is compiled whether or not it is called;
+  - one FB call site with 16 parameters (four STRUCT parameters) cost about 5.9 KB of execution code;
+  - 4 000 comment characters cost 0 B of execution code and about 1.5 KB of upload area;
+  - an FB instance costs the size of its variables plus full VAR_IN_OUT copies.
+  Leave *Inhibit Program Upload* unticked unless its use has been approved; it is not needed for measurement.
+- XG-SIM monitoring: after the write the simulator goes to RUN, and the open ST body shows live values in a second
+  pane (`name = value`), which makes a quick behavioural test readable from a screenshot.
+- End Simulator can take several seconds; check the status bar shows *Offline* before the next start.
 
 ## 7a. Programs and large constant arrays
 
@@ -140,6 +173,10 @@ other XG5000 versions and re-qualify on a disposable project first.
 ## 8. Checklist for a new automated entry step
 
 1. Disposable project or fresh backup; `Test-NoPlcLink`; reference geometry.
+1a. **Guard every paste with the active document:** read the MDI child title (`WM_MDIGETACTIVE` on the
+   `MDIClient`, e.g. `P_Main[Program]`, `X[Local Variables]`) immediately before Ctrl+V and abort if it is not the
+   intended document (`Get-XgActiveDoc` / `Assert-XgActiveDoc` in GuiAuto.psm1). A tab click that hit the wrong tab
+   once made a paste overwrite another POU; the only recovery was to close without saving.
 2. Do one item by hand with screenshots; record coordinates and the clipboard layout (copy first).
 3. Script it with guards: the target grid/editor must be empty (or hold only expected rows) before paste;
    read back after paste; abort on any difference.
