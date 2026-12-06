@@ -170,6 +170,53 @@ other XG5000 versions and re-qualify on a disposable project first.
   line). Ctrl+A copies only the current cell, so read back with Shift+Down (n−1) and Ctrl+C. 64-bit values up to
   ±1.1·10¹⁸ survived save/close/reopen exactly.
 
+## 7b. Measuring program size and native code cost (XG5000 4.82.1, XEM)
+
+- **Binding metric:** Check Program with *Check program size (Cannot online-edit)* ticked (an XG5000-wide setting)
+  reports `Execution codes: N Bytes are used. (x %, Max. 384 KB)`, plus `Upload programs` (Max. 256 KB) and
+  `Auto allocated variables` (Max. 64 KB). This is about 1.7× the figure in the write-to-XG-SIM summary
+  (Max. 1024 KB), so plan against the size check. If the dialog asks *"Program upload is required in advance to
+  do [Online Edit]…"*, answer Yes (Enter).
+- The results go to the *Check Program* message pane, a `SysListView32`. A reader that looks only at panes larger
+  than about 20 px finds nothing if that pane is collapsed to zero height: drag the splitter up (View › Message
+  Window, Alt+2) before an automated run.
+- **Method:** use a disposable measurement project. Put N copies of one statement in a test program and compare
+  against a baseline: (exec(N) − exec(0)) / N = bytes per statement. For a per-POU inventory, delete one POU at a
+  time and measure the difference. Comments cost 0 B of execution code.
+- Measured costs (bytes of execution code per statement; project-independent values):
+  - DINT add 59, LINT add 75, DINT mul/div 112, LINT mul/div 153; LIMIT 70; WORD OR 49, BOOL AND NOT 162.
+  - Field of a non-indexed STRUCT (global or local) ≈ 49–55; `x[3].f` (constant index) 49; `x[i].f` (variable index) 165.
+  - Read-modify-write of `x[i].f` 269; IF with a compare ≈ 207; CASE ≈ 205 per branch; FOR with a 1-statement body ≈ 408.
+  - User function call with one scalar ≈ 187.
+  - FB call passing STRUCT array elements: ≈ 2.0 KB with constant indices, **10.4 KB with variable indices**.
+  - STRUCT assignment `a := b` is rejected (E0184); 1-D array assignment is accepted.
+- **Large STRUCT parameters are copied element by element at every call site, for FUNCTIONs as well as FBs.**
+  - VAR_IN_OUT is accepted in a FUNCTION.
+  - Calling a helper that copies a 26-field STRUCT (VAR_IN_OUT Dst, VAR_INPUT Src, many fields 1-D arrays) costs
+    **≈ 3 423 B per call**. The same copy written inline costs 1 992 B. A shared copy routine therefore makes the
+    program *larger*.
+  - The STRUCT parameters add no auto-variable memory.
+  - Fewer source lines do not mean less native code; measure before refactoring for size.
+- Every POU entered in the project is compiled even if nothing calls it: remove unused POUs from production projects.
+
+## 7c. Dialog and focus lessons (2026-12-06)
+
+- **Focus theft:** VS Code (or any other window) can take the foreground while a background GUI script runs. One
+  Delete key reached the VS Code explorer. Before every click and key, check that the foreground window title
+  matches `*XG5000*` (or the expected dialog) and abort otherwise.
+- In a modal XG5000 dialog, re-activating the *main* window makes the dialog inactive, and keys then go nowhere. For
+  standard controls inside dialogs, use Win32 messages:
+  - combo box: `CB_SETCURSEL`, then `WM_COMMAND`/`CBN_SELCHANGE` to the parent;
+  - button: `BM_CLICK`.
+
+  Find the control handles with UI Automation by AutomationId (Language combo 1628, OK 1).
+- Yes/No message boxes: `n` = No, Enter = Yes. Esc does not close them.
+- Before confirming a delete, check the dialog text (`#32770` "XG5000", "Delete … 'NAME'?").
+- Expanded tree nodes shift keyboard Down counts. The *Project tree search* box (filter by name) is a reliable way to
+  reach a POU; clear it afterwards.
+- The column positions of a local-variable grid depend on the pane width. Paste at the *Variable Kind* column of
+  the first empty row; pasting elsewhere gives "Cannot paste: larger than the number of whole column".
+
 ## 8. Checklist for a new automated entry step
 
 1. Disposable project or fresh backup; `Test-NoPlcLink`; reference geometry.
