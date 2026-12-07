@@ -74,3 +74,16 @@ Consequence: code size scales with the number of copy / call **sites**, not with
 minimise sites: compute checksums over one staging variable (one call site), and keep the number of distinct
 source/destination pairs small. Note: `IF k = 1 THEN <copy A> ELSE <copy B>` is still two copy sites — sharing one
 site needs the variables to be elements of one array, which NC-007 forbids inside FBs.
+
+## Application-scale benchmarks (2026-12-07, topic 2, OD-067 CP-R10)
+
+| Item | Execution code | Class |
+|---|---|---|
+| Numeric message arbiter: 17 constants + class FUNCTION (CASE) + FB (16-slot loop, TON, bit tests) + one call | +14 616 B (3.7 % of 384 KB) | NATIVE-COMPILED (BENCH_MSG) |
+| Same + FUNCTION returning STRING via CASE over 55 IDs + one call | +18 992 B more (texts truncated to 31 characters) | NATIVE-COMPILED → PLC strings REJECTED |
+| Cartoner application, functions + 30 FBs | 383 928 B (97.6 %) | NATIVE-COMPILED |
+| + fast-task program, without main program and six blocked FBs | 414 116 B (105.3 %) | NATIVE-COMPILED |
+
+Lesson: a 4-axis supervisory application with full HMI editing, retained transactions and diagnostics exceeds the
+XEM-DP32HP 384 KB execution-code check in a straightforward implementation; plan the memory budget from the first
+native measurement, use the patterns above from the start, and keep vendor motion functions for real-time motion.

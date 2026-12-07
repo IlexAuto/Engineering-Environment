@@ -35,3 +35,11 @@ Added 2026-12-06 (campaign CP2):
 |---|---|---|---|
 | NC-018 | Pasting an FB's `VAR_EXTERNAL` rows into its local grid **overwrites the comment of the matching global** with the row's comment text | paste externals with an empty comment, or re-check global comments after FB entry (grid copy compare) | NATIVE-COMPILED (tool behaviour) |
 | NC-019 | An `IF … THEN ELSE END_IF;` with empty branches is rejected (E0014 / E0025) | never generate empty branches; remove the IF | NATIVE-COMPILED |
+
+Added 2026-12-07 (campaign CP5 native rebuild, OD-067):
+
+| ID | Finding | Workaround / rule | Class |
+|---|---|---|---|
+| NC-012 (ext.) | Whole **array-of-STRUCT** assignment `a := b` (array of user STRUCT) is rejected with E0184, like STRUCT assignment; a host rule checker that only looks for STRUCT variables misses it | element/member copy in a FOR loop; extend the rule checker to array-of-STRUCT operands | NATIVE-COMPILED |
+| NC-020 (candidate) | Initial values of **UDT members** are not accepted by the data-type grid; instances start at 0 | never rely on member initial values: initialize explicitly in code at the owner (single writer), respecting retained/validated data | NATIVE-COMPILED (type-editor behaviour, one trial) |
+| — | A newly saved project is written into the chosen folder itself; XG5000 does **not** create a project subfolder | create the project folder first, then save into it | NATIVE-COMPILED (tool behaviour) |

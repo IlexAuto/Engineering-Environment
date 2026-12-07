@@ -1,6 +1,6 @@
 # LS XGB (XEC/XEM, IEC) engineering standard — working draft
 
-Status: **DRAFT rev 0.1, 2026-12-06** · Scope: LS Electric XGB IEC CPUs (measured on XEM-DxxxHP project type,
+Status: **DRAFT rev 0.2, 2026-12-07** · Scope: LS Electric XGB IEC CPUs (measured on XEM-DxxxHP project type,
 XG5000 4.82.1) · Origin: findings from the Cartoner project (CTN-DEV-6), kept free of machine-specific logic so the
 folder can later be extracted into a dedicated standards repository (owner decision; no new remote created).
 
@@ -24,8 +24,38 @@ folder can later be extracted into a dedicated standards repository (owner decis
 | [RETAINED-TRANSACTION-PATTERN.md](RETAINED-TRANSACTION-PATTERN.md) | P-RET-01 dual-bank retained configuration transaction |
 | [../XG5000-AUTOMATION.md](../XG5000-AUTOMATION.md) | Desktop automation of XG5000, size measurement procedure, dialog/focus lessons |
 
-Planned (not written yet): task ownership and cross-task exchange (P-TASK-01), XG-SIM qualification procedure,
-C-more Micro integration, regression-test harness (host ST interpreter) guide, environment requirements.
+Added rev 0.2 (OD-067 CP-R10, 2026-12-07):
+
+| File | Topic |
+|---|---|
+| [HMI-COMMUNICATION.md](HMI-COMMUNICATION.md) | Boolean packing, scaling, register blocks, ownership, Modbus transactions, polling, network budget, performance qualification |
+| [HMI-MESSAGE-BANNER.md](HMI-MESSAGE-BANNER.md) | Numeric operator messages, master registry + generator, PLC arbitration, colour-coded banner |
+| [CMORE-MICRO.md](CMORE-MICRO.md) | Native C-more Micro facts (4.51) and desktop-automation lessons |
+| [REGRESSION-TESTING.md](REGRESSION-TESTING.md) | Host ST interpreter, equivalence, mutation, protocol mock, qualification classes |
+| [SESSION-RECOVERY.md](SESSION-RECOVERY.md) | Interrupted-session prevention and recovery |
+
+### CP-R10 topic map — qualified standard vs promising technique
+
+| # | Topic | Where | Maturity |
+|---|---|---|---|
+| 1 | ST optimization patterns | COMPILER-EFFICIENCY-MATRIX R1–R7, CONSTRUCTS | **Standard** (NATIVE-COMPILED) |
+| 2 | Native compiler memory benchmarks | COMPILER-EFFICIENCY-MATRIX | **Standard** (NATIVE-COMPILED) |
+| 3 | Efficient Boolean communication | HMI-COMMUNICATION §1 | ST cost: standard; network effect: promising (calculated) |
+| 4 | Numerical scaling conventions | HMI-COMMUNICATION §2 | Promising (design; DINT word order unverified) |
+| 5 | Register block organization | HMI-COMMUNICATION §3 | Promising (calculated) |
+| 6 | HMI communication ownership | HMI-COMMUNICATION §4 | Promising (host-tested protocol) |
+| 7 | Modbus transaction optimization | HMI-COMMUNICATION §5 | Promising (calculated + host mock) |
+| 8 | HMI polling strategies | HMI-COMMUNICATION §5 | Promising (panel behaviour unverified) |
+| 9 | Numeric operator messages | HMI-MESSAGE-BANNER §1–2 | Arbiter compile/cost: standard; behaviour: promising (host) |
+| 10 | Colour-coded banner | HMI-MESSAGE-BANNER §3 | Promising (simulator; comm-loss gap open) |
+| 11 | Network budgeting | HMI-COMMUNICATION §5 | Promising (method) |
+| 12 | Communication performance qualification | HMI-COMMUNICATION §6 | Procedure only (not executed) |
+| 13 | C-more development/automation | CMORE-MICRO | Standard for the tool facts listed; automation: practice |
+| 14 | PLC/HMI regression testing | REGRESSION-TESTING | Standard practice (host class only) |
+| 15 | Interrupted-session recovery | SESSION-RECOVERY | Applied once successfully |
+
+Planned: task ownership and cross-task exchange (P-TASK-01, after Cartoner CP6), XG-SIM qualification procedure,
+environment requirements.
 
 ## Known limitations of this draft
 
