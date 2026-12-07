@@ -70,5 +70,7 @@ FB instance cost. Measure before adopting a rule.
 | FUNCTION call passing a large STRUCT by value (881 leaves: 28 1-D array members + two 17×17 DINT members) | ≈ 2.25–2.29 KB per call site | NATIVE-COMPILED |
 | inline field-by-field copy of the same STRUCT (1-D members by array assignment, 2-D members by nested FOR) | ≈ 4.4 KB per copy block | NATIVE-COMPILED |
 
-Consequence: with large STRUCTs, route all copies of one direction through **one** code site (select the source by
-an index) and share one CRC call site; code size scales with the number of sites, not the number of executions.
+Consequence: code size scales with the number of copy / call **sites**, not with executions. With large STRUCTs,
+minimise sites: compute checksums over one staging variable (one call site), and keep the number of distinct
+source/destination pairs small. Note: `IF k = 1 THEN <copy A> ELSE <copy B>` is still two copy sites — sharing one
+site needs the variables to be elements of one array, which NC-007 forbids inside FBs.
