@@ -62,3 +62,13 @@ execution code; they are project-independent increments, not absolute sizes.
 64-bit vs 32-bit division/modulo in isolation, REAL arithmetic, MOD on negative operands (NC: MOD truncates —
 CLAUDE.md), nested IF vs CASE for state machines with many states, early exits, string handling, vendor motion
 FB instance cost. Measure before adopting a rule.
+
+## Additional measured costs (2026-12-06, CP2 decomposition)
+
+| Construct | Cost | Class |
+|---|---|---|
+| FUNCTION call passing a large STRUCT by value (881 leaves: 28 1-D array members + two 17×17 DINT members) | ≈ 2.25–2.29 KB per call site | NATIVE-COMPILED |
+| inline field-by-field copy of the same STRUCT (1-D members by array assignment, 2-D members by nested FOR) | ≈ 4.4 KB per copy block | NATIVE-COMPILED |
+
+Consequence: with large STRUCTs, route all copies of one direction through **one** code site (select the source by
+an index) and share one CRC call site; code size scales with the number of sites, not the number of executions.

@@ -28,3 +28,10 @@ Source of every row: native trials recorded in the Cartoner project (RECOVERY-RE
 
 Warnings seen and accepted (do not suppress, record): W0318 (deliberate double instance call), W0313 (implicit
 UINT→INT shift count).
+
+Added 2026-12-06 (campaign CP2):
+
+| ID | Finding | Workaround / rule | Class |
+|---|---|---|---|
+| NC-018 | Pasting an FB's `VAR_EXTERNAL` rows into its local grid **overwrites the comment of the matching global** with the row's comment text | paste externals with an empty comment, or re-check global comments after FB entry (grid copy compare) | NATIVE-COMPILED (tool behaviour) |
+| NC-019 | An `IF … THEN ELSE END_IF;` with empty branches is rejected (E0014 / E0025) | never generate empty branches; remove the IF | NATIVE-COMPILED |
