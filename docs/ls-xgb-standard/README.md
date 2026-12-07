@@ -33,6 +33,7 @@ Added rev 0.2 (OD-067 CP-R10, 2026-12-07):
 | [CMORE-MICRO.md](CMORE-MICRO.md) | Native C-more Micro facts (4.51) and desktop-automation lessons |
 | [REGRESSION-TESTING.md](REGRESSION-TESTING.md) | Host ST interpreter, equivalence, mutation, protocol mock, qualification classes |
 | [SESSION-RECOVERY.md](SESSION-RECOVERY.md) | Interrupted-session prevention and recovery |
+| [TASK-OWNERSHIP-PATTERN.md](TASK-OWNERSHIP-PATTERN.md) | P-TASK-01 task ownership, cross-task exchange, workload planning (PROVISIONAL) |
 
 ### CP-R10 topic map — qualified standard vs promising technique
 
@@ -54,7 +55,7 @@ Added rev 0.2 (OD-067 CP-R10, 2026-12-07):
 | 14 | PLC/HMI regression testing | REGRESSION-TESTING | Standard practice (host class only) |
 | 15 | Interrupted-session recovery | SESSION-RECOVERY | Applied once successfully |
 
-Planned: task ownership and cross-task exchange (P-TASK-01, after Cartoner CP6), XG-SIM qualification procedure,
+Planned: XG-SIM qualification procedure,
 environment requirements.
 
 ## Known limitations of this draft
