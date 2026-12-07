@@ -1,0 +1,64 @@
+# Compiler-efficiency matrix (XG5000 4.82.1, XEM-DxxxHP)
+
+Metric: **Check Program with "Check program size (Cannot online-edit)"**, execution-code bytes against "Max. 384 KB"
+(≈ 1.7 × the write-to-XG-SIM summary figure). Method: 20 identical statements in a test program of a disposable
+measurement copy, difference to the baseline body ÷ 20. Class of every row: **NATIVE-COMPILED** (Cartoner
+evidence `evidence/CTN-DEV-6/native/xg5000-mem-opt/cal-*-messages.txt`, 2026-12-06). Values are bytes of
+execution code; they are project-independent increments, not absolute sizes.
+
+## Unit costs
+
+| Construct | B / statement | Note |
+|---|---|---|
+| `dA := dB + dC;` (DINT) | 59 | |
+| `lA := lB + lC;` (LINT) | 75 | LINT ≈ +25–35 % over DINT |
+| `dA := dB * dC / 1000;` | 112 | |
+| `lA := lB * lC / 1000000;` | 153 | |
+| `lA := DINT_TO_LINT(dB);` | 55 | |
+| non-indexed STRUCT field (global or local) | 49–55 | same as a scalar |
+| `x[3].f` (constant index) | 49 | |
+| `x[i].f` (**variable index**) | **165** | +≈ 115 per access |
+| `a[i]` elementary array, variable index | 135 | |
+| `a[i] := a[i] + 1;` | 209 | |
+| `x[i].f := x[i].f + 1;` | **269** | |
+| `wA := wA OR 16#0001;` (WORD) | 49 | |
+| `bA := bB AND NOT bC;` (**BOOL**) | **162** | 3 × WORD logic |
+| `bA := dA > dB;` | 67 | |
+| `IF bA THEN dA := 1; END_IF;` | 140 | |
+| `IF dA > dB THEN dA := 1; END_IF;` | 207 | |
+| `CASE` | ≈ 205 per branch | |
+| `FOR i := 1 TO 8 DO dA := dA + 1; END_FOR;` | 408 | loop body compiled once |
+| `LIMIT(0, dB, 5)` | 70 | |
+| user FUNCTION call, one scalar | 187 | |
+| FB call, STRUCT array elements, constant index | ≈ 2 040 per call | |
+| same call, **variable index** | **≈ 10 436 per call** | element-wise copy of every STRUCT parameter |
+| inline copy of a 26-field STRUCT (1-D array fields by array assignment) | 1 992 | |
+| call of a copy helper (VAR_IN_OUT Dst, VAR_INPUT Src, same STRUCT) | **3 423 per call** | |
+| comments | 0 | ≈ 0.39 B upload per character |
+
+## Efficient patterns (adopt)
+
+| ID | Rule | Class |
+|---|---|---|
+| R1 | Avoid repeated `x[i].f`: copy the needed fields once into locals/instance data per call | NATIVE-COMPILED (unit costs) |
+| R2 | Never pass `x[i]` elements to large STRUCT parameters; pass the scalars used, return the scalars written | NATIVE-COMPILED |
+| R3 | WORD masks instead of BOOL arrays / BOOL expressions in hot code | NATIVE-COMPILED |
+| R4 | Remove every POU that nothing calls from the production project — every entered POU is compiled | NATIVE-COMPILED (deletion inventory) |
+| R5 | Count call sites: STRUCT parameters cost at every call site, the body once | NATIVE-COMPILED |
+| R7 | Retained banks that an FB owns: access them directly (`VAR_EXTERNAL`, plain STRUCT) instead of VAR_IN_OUT — removes the per-call copy-in/copy-out and makes the write order the source order | PROVISIONAL (analysis + host tests; native measurement pending) |
+
+## Anti-patterns (rejected)
+
+| ID | Pattern | Why | Class |
+|---|---|---|---|
+| R6 | Shared STRUCT copy helper (FUNCTION or FB with STRUCT parameters) to "save code" | measured 3 423 B per call vs 1 992 B inline — larger at every call site | **REJECTED** (measured X1–X6) |
+| — | `STRUCT := STRUCT` | rejected by the compiler (E0184) | REJECTED |
+| — | Arrays of FB instances | rejected (NC-016) | REJECTED |
+| — | `ARRAY OF STRUCT` in FB variables | rejected (NC-007) | REJECTED |
+| — | Large VAR_IN_OUT STRUCT on a frequently called FB | full copy in + out per call (NC-017): code size and scan time | REJECTED for hot paths |
+
+## Not yet measured (open)
+
+64-bit vs 32-bit division/modulo in isolation, REAL arithmetic, MOD on negative operands (NC: MOD truncates —
+CLAUDE.md), nested IF vs CASE for state machines with many states, early exits, string handling, vendor motion
+FB instance cost. Measure before adopting a rule.
