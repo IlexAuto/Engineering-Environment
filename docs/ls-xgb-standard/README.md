@@ -35,6 +35,12 @@ Added rev 0.2 (OD-067 CP-R10, 2026-12-07):
 | [SESSION-RECOVERY.md](SESSION-RECOVERY.md) | Interrupted-session prevention and recovery |
 | [TASK-OWNERSHIP-PATTERN.md](TASK-OWNERSHIP-PATTERN.md) | P-TASK-01 task ownership, cross-task exchange, workload planning (PROVISIONAL) |
 
+Added rev 0.3 (OD-071, 2026-12-08):
+
+| File | Topic |
+|---|---|
+| [CONVENTIONAL-MACHINE-CONTROL.md](CONVENTIONAL-MACHINE-CONTROL.md) | **Part A: owner-approved conventional machine-control principles** (maintainability without AI, machine-oriented programs, manufacturer blocks first, justified custom FBs, central fault classification, packed direct-addressed fault words, axis program ownership, coordinated motion, central HMI communication, incremental native compile, cumulative resource ledger, owner checkpoints). Part B: LS-specific findings with their evidence class |
+
 ### CP-R10 topic map — qualified standard vs promising technique
 
 | # | Topic | Where | Maturity |
