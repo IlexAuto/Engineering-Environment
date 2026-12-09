@@ -191,3 +191,13 @@ Evidence classes as in [README.md](README.md). Nothing below is HARDWARE-QUALIFI
 | B19 | Comments count against upload memory: 15 placeholder programs with header comments = 13 528 B upload, 180 B exec | NATIVE-COMPILED | evidence/CTN-LEAN-1/cp1-native |
 | B20 | Variables with a direct address (AT) do not count in "Auto allocated variables" | NATIVE-COMPILED | bitsearch-native BS0u |
 | B21 | After "Write to PLC" to XG-SIM, XG5000 switches the simulator to RUN and starts monitoring by itself; verify the simulator identity before every write | observed (procedure lesson) | bitsearch-native §5 |
+
+| B22 | `%MWn.b` = `%MX(16n+b)`, bit 0 = LSB: writing the word sets the named BOOLs as expected | SIMULATOR-QUALIFIED (XG-SIM) | Cartoner evidence/CTN-LEAN-1/cp2-native-q Q0 |
+| B23 | One-scan pulse: LD positive-transition contact `-|P|-` → coil, one pulse per request even when held (60 B per rung; `-(P)-` coil 72 B) | SIMULATOR-QUALIFIED | cp2-native-q Q1 |
+| B24 | Contiguous word clear: `ARY_FLL(DATA 0, SRC array, INDX 0, LEN n)` (88 B); `GROUP_FILL` not offered for XEM. Help availability lines do not list XEM, yet it compiles and runs in XG-SIM | SIMULATOR-QUALIFIED | cp2-native-q Q2 |
+| B25 | Clear-then-SET in the same scan: persistent conditions relatch and the later word-compare summation never drops (13 695 resets) | SIMULATOR-QUALIFIED | cp2-native-q Q6/Q7 |
+| B26 | Category summation: `OR` (WORD, 2–8 inputs) → `NE(x,0)` to a variable, 64 B for two words | SIMULATOR-QUALIFIED | cp2-native-q Q8 |
+| B27 | LD contact-only rung refused (`L0000`). Harmless termination: ordinary coil on one shared automatic BOOL, no duplicate-coil warning (the duplicate check covers direct %M/%I/%Q only) | NATIVE-COMPILED | cp2-native-q Q10b/c |
+| B28 | Online LD monitoring shows each contact's own state even when an earlier series contact is off | SIMULATOR-QUALIFIED | cp2-native-q Q10a |
+| B29 | Display width: about 7 contacts with 20-character names per rung at 100 % on a maximized 1920×1080 window | OBSERVED | cp2-native-q Q10d |
+| B30 | STOP→RUN re-initialises the M area when "M area retain" is unticked (XG-SIM); cold/warm reset not testable in XG-SIM | SIMULATOR-QUALIFIED (partial) | cp2-native-q Q11 |
